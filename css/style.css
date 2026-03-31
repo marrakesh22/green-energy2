@@ -1,0 +1,364 @@
+/*
+==============================================
+  GREEN ENERGY — Main Stylesheet
+  Color Scheme (Adobe Color):
+    --green-dark:   #1B4332   (deep forest green)
+    --green-mid:    #2D6A4F   (rich leaf green)
+    --green-light:  #52B788   (fresh mint)
+    --accent:       #F4D35E   (warm sunflower yellow)
+    --bg-light:     #F0F7F4   (pale mint white)
+    --text-dark:    #1A1A2E   (near black)
+    --text-mid:     #3D405B   (slate)
+    --white:        #FFFFFF
+==============================================
+*/
+
+/* ---- CSS VARIABLES ---- */
+:root {
+    --green-dark:   #1B4332;
+    --green-mid:    #2D6A4F;
+    --green-light:  #52B788;
+    --accent:       #F4D35E;
+    --bg-light:     #F0F7F4;
+    --text-dark:    #1A1A2E;
+    --text-mid:     #3D405B;
+    --white:        #FFFFFF;
+    --gutter:       2rem;
+    --max-width:    60rem;
+    --line-height:  1.55;
+}
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 100%; /* 1rem = 16px */
+}
+
+body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.75rem;      /* Mobile font size */
+    line-height: var(--line-height);
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+}
+
+/* ---- TYPOGRAPHY ---- */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* ========================
+   NAV BAR
+======================== */
+.navbar {
+    background-color: var(--green-dark);
+    width: 100%;
+}
+
+.nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--gutter);
+}
+
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li {
+    margin-bottom: 0.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ========================
+   MASTHEAD
+======================== */
+.masthead {
+    background-image: url('../img/masthead-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-color: var(--green-mid); /* fallback */
+    width: 100%;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* Dark overlay for readability */
+.masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(27, 67, 50, 0.72);
+}
+
+.masthead-inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--gutter);
+    width: 100%;
+}
+
+.tagline {
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    line-height: 1.15;
+}
+
+.tagline span {
+    color: var(--accent);
+}
+
+.sub-tagline {
+    font-size: 0.85rem;
+    color: var(--bg-light);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+}
+
+/* ========================
+   MAIN CONTENT
+======================== */
+.main-content {
+    width: 100%;
+    background-color: var(--bg-light);
+}
+
+.main-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--gutter);
+}
+
+/* ---- BUTTON GROUP ---- */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.sol-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid var(--green-mid);
+    background-color: var(--white);
+    color: var(--green-mid);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    text-align: left;
+}
+
+.sol-btn:hover {
+    background-color: var(--green-light);
+    color: var(--white);
+    border-color: var(--green-light);
+}
+
+/* Active button style */
+#active-button {
+    background-color: var(--green-dark);
+    color: var(--accent);
+    border-color: var(--green-dark);
+}
+
+/* ---- DYNAMIC CONTENT ---- */
+#content-container {
+    clear: both;
+}
+
+#content-container h2 {
+    font-size: 1.3rem;
+    color: var(--green-dark);
+    margin-bottom: 0.75rem;
+}
+
+#content-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+#content-container p {
+    font-size: 0.75rem;
+    line-height: var(--line-height);
+    color: var(--text-mid);
+}
+
+/* ========================
+   FOOTER
+======================== */
+.footer {
+    background-color: var(--green-dark);
+    width: 100%;
+    color: var(--white);
+}
+
+.footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--gutter);
+}
+
+.footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.social-links a {
+    color: var(--white);
+    font-size: 1.2rem;
+    transition: color 0.2s ease;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+}
+
+.footer-copy {
+    font-size: 0.7rem;
+    color: var(--green-light);
+    opacity: 0.8;
+}
+
+/* ========================
+   RESPONSIVE — 30rem BREAKPOINT
+   Tablet / Desktop
+======================== */
+@media (min-width: 30rem) {
+
+    /* Larger base font */
+    body {
+        font-size: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+    }
+
+    /* Nav: horizontal layout */
+    .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav-logo {
+        margin-bottom: 0;
+        font-size: 1.4rem;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .nav-links li {
+        margin-bottom: 0;
+    }
+
+    /* Masthead larger */
+    .masthead {
+        min-height: 380px;
+    }
+
+    .tagline {
+        font-size: 2.8rem;
+    }
+
+    .sub-tagline {
+        font-size: 1rem;
+    }
+
+    /* Buttons: horizontal row */
+    .btn-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sol-btn {
+        font-size: 1rem;
+    }
+
+    /* Content heading */
+    #content-container h2 {
+        font-size: 1.6rem;
+    }
+
+    /* Image: floated, 25% width, text wraps */
+    #content-container img {
+        width: 25%;
+        float: left;
+        margin: 0 1.5rem 1rem 0;
+        border-radius: 4px;
+    }
+
+    #content-container p {
+        font-size: 1rem;
+    }
+
+    /* Footer */
+    .footer-tagline {
+        font-size: 1.2rem;
+    }
+
+    .footer-copy {
+        font-size: 0.85rem;
+    }
+}
+
+/* Clearfix for float */
+#content-container::after {
+    content: '';
+    display: table;
+    clear: both;
+}
